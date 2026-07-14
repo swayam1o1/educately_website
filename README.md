@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## End-to-end tests (Playwright)
+
+If you run Playwright tests locally or in CI you must install platform dependencies and the browser binaries.
+
+Quick local setup:
+
+```bash
+# install node deps
+npm ci
+
+# run helper script to install OS libs and browsers
+./scripts/setup-playwright.sh
+
+# run tests
+npx playwright test
+```
+
+CI: the repository already contains a GitHub Actions workflow (`.github/workflows/playwright-e2e.yml`) that runs `npx playwright install-deps` before executing tests. Alternatively, use the `mcr.microsoft.com/playwright` Docker image for reproducible test runners.
+

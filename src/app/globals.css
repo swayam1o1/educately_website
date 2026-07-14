@@ -7,6 +7,7 @@
     --bg-dark: hsl(220, 25%, 6%);
     --bg-glass: hsla(220, 25%, 11%, 0.75);
     --bg-glass-hover: hsla(220, 25%, 15%, 0.85);
+    --bg-header: hsla(220, 25%, 6%, 0.85);
     --border-glass: rgba(255, 255, 255, 0.06);
     --border-glass-hover: rgba(255, 255, 255, 0.12);
     --border-active: hsla(255, 85%, 60%, 0.4);
@@ -30,6 +31,37 @@
     
     --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     --transition-quick: all 0.15s ease;
+    --transition-theme: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                       color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                       border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                       box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.light {
+    --bg-dark: hsl(220, 25%, 97%);
+    --bg-glass: hsla(220, 25%, 100%, 0.75);
+    --bg-glass-hover: hsla(220, 25%, 95%, 0.85);
+    --bg-header: hsla(220, 25%, 97%, 0.85);
+    --border-glass: rgba(15, 23, 42, 0.08);
+    --border-glass-hover: rgba(15, 23, 42, 0.16);
+    --border-active: hsla(255, 85%, 60%, 0.3);
+    
+    --primary: hsl(255, 85%, 55%);
+    --primary-glow: hsla(255, 85%, 60%, 0.1);
+    --primary-hover: hsl(255, 85%, 50%);
+    
+    --secondary: hsl(180, 80%, 35%);
+    --secondary-glow: hsla(180, 80%, 35%, 0.15);
+    
+    --accent: hsl(35, 90%, 42%);
+    --accent-glow: hsla(35, 90%, 42%, 0.15);
+    
+    --error-red: hsl(0, 80%, 48%);
+    --error-red-glow: hsla(0, 80%, 48%, 0.15);
+    
+    --text-white: hsl(220, 25%, 10%);
+    --text-gray: hsl(220, 15%, 30%);
+    --text-muted: hsl(220, 10%, 52%);
 }
 
 /* Global Reset & Base */
@@ -282,7 +314,7 @@ section {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: hsla(220, 25%, 6%, 0.85);
+    background-color: var(--bg-header);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-glass);
     padding: 1.25rem 0;
@@ -2098,6 +2130,16 @@ section {
     .nav-cta.active {
         display: flex;
     }
+    /* Ensure CTA inside the mobile nav menu is visible when menu is open */
+    .nav-menu .mobile-menu-cta {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+    .nav-menu .mobile-menu-cta .nav-btn {
+        width: 100%;
+    }
 }
 
 @media (max-width: 480px) {
@@ -2122,4 +2164,166 @@ section {
     
     .footer-container { flex-direction: column; gap: 1.5rem; text-align: center; }
     .footer-links { flex-direction: column; gap: 1rem; }
+}
+
+/* Theme Transitions */
+body, header, section, footer, .main-header, .stat-card, .feature-card, .contact-card, .sim-wrapper, .chat-device, .sim-tab, .legend-item, .alloc-detail-card, .goals-panel, .comparison-table, td, th, input, textarea, blockquote, cite, p, span, h1, h2, h3, h4, h5, h6, a, button {
+    transition: var(--transition-theme);
+}
+
+/* Light Theme Specific Visual Overrides */
+html.light .notebook-grid {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+html.light .notebook-grid::before {
+    background: linear-gradient(to bottom, rgba(255, 75, 120, 0.22), rgba(255, 75, 120, 0.08) 70%, rgba(255, 75, 120, 0.22));
+    box-shadow: 0 0 8px rgba(255, 75, 120, 0.15);
+}
+html.light .glow-orb {
+    opacity: 0.06;
+}
+html.light ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border: 2px solid var(--bg-dark);
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+html.light .wall-quote-box {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .district-node {
+    background: rgba(0, 0, 0, 0.02);
+}
+html.light .district-tags .tag {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .xp-bar-wrapper {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .xp-label {
+    color: #fff;
+}
+html.light .leader-row.first {
+    background: rgba(0, 0, 0, 0.02);
+}
+html.light .sim-tab {
+    background: rgba(0, 0, 0, 0.01);
+}
+html.light .sim-tab:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .chat-header {
+    background: rgba(0, 0, 0, 0.02);
+}
+html.light .chat-standard-pill {
+    background: rgba(0, 0, 0, 0.05);
+}
+html.light .chat-footer {
+    background: rgba(0, 0, 0, 0.01);
+}
+html.light .prompt-chip {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light #chat-input {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light #chat-input:focus {
+    background: rgba(0, 0, 0, 0.05);
+}
+html.light .traction-number {
+    color: rgba(0, 0, 0, 0.03);
+}
+html.light .f-badge {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .comparison-table td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+html.light .legend-item {
+    background: rgba(0, 0, 0, 0.01);
+}
+html.light .legend-item:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .legend-item.active {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .integrity-quote {
+    background: rgba(0, 0, 0, 0.03);
+}
+html.light .contact-card-icon {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+/* Theme Toggle Button Styling */
+.theme-toggle-btn {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    color: var(--text-white);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.theme-toggle-btn:hover {
+    background: var(--bg-glass-hover);
+    border-color: var(--border-glass-hover);
+    transform: scale(1.05);
+}
+.mobile-header-actions {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+}
+@media (max-width: 850px) {
+    .mobile-header-actions {
+        display: flex;
+    }
+}
+
+/* Contact Form Premium Inputs Styling */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 450px;
+    margin-top: 1.5rem;
+}
+.contact-form input,
+.contact-form textarea {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--text-white);
+    font-size: 0.875rem;
+    outline: none;
+    transition: var(--transition-quick);
+    width: 100%;
+}
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--border-active);
+    background: rgba(255, 255, 255, 0.05);
+}
+html.light .contact-form input,
+html.light .contact-form textarea {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--text-white);
+}
+html.light .contact-form input:focus,
+html.light .contact-form textarea:focus {
+    background: rgba(0, 0, 0, 0.05);
 }
