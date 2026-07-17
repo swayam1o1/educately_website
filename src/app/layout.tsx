@@ -34,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${playfairDisplay.variable}`}>
+    <html lang="en" className={`light ${plusJakarta.variable} ${spaceGrotesk.variable} ${playfairDisplay.variable}`}>
       <body>
         {children}
       </body>
