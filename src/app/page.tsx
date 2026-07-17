@@ -28,8 +28,12 @@ import {
   Menu,
   X,
   CheckCircle2,
-  XCircle
+  XCircle,
+  Sun,
+  Moon
 } from "lucide-react";
+import CalendlyButton from "../components/CalendlyButton";
+import ContactForm from "../components/ContactForm";
 
 // --- Types & Interfaces ---
 interface Message {
@@ -214,6 +218,27 @@ const TypewriterHeading: React.FC<TypewriterHeadingProps> = ({
 };
 
 export default function Home() {
+  // --- Theme State ---
+  const [theme, setTheme] = useState<"dark" | "light">("light");
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+    if (savedTheme) {
+      setTheme(savedTheme);
+      document.documentElement.classList.toggle("light", savedTheme === "light");
+    } else {
+      setTheme("light");
+      document.documentElement.classList.add("light");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("theme", nextTheme);
+    document.documentElement.classList.toggle("light", nextTheme === "light");
+  };
+
   // --- Navigation & Carousel States ---
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSubheadIndex, setActiveSubheadIndex] = useState(0);
@@ -433,19 +458,39 @@ export default function Home() {
             <a href="#founder" className="nav-link" onClick={() => setMobileMenuOpen(false)}>The Founder</a>
             <a href="#market" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Market</a>
             <a href="#ask" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Pre-Seed Ask</a>
+            {/* Mobile menu CTA: visible inside expanded hamburger menu */}
+            <div className="nav-cta mobile-menu-cta">
+              <a href="#contact" className="btn btn-outline nav-btn" onClick={() => setMobileMenuOpen(false)}>Talk to the Founder</a>
+            </div>
           </nav>
 
           <div className="nav-cta">
+            <button 
+              className="theme-toggle-btn" 
+              onClick={toggleTheme} 
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <a href="#contact" className="btn btn-outline nav-btn">Talk to the Founder</a>
           </div>
 
-          <button 
-            className="mobile-toggle" 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="mobile-header-actions">
+            <button 
+              className="theme-toggle-btn" 
+              onClick={toggleTheme} 
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button 
+              className="mobile-toggle" 
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1164,19 +1209,9 @@ export default function Home() {
             <p className="section-subtitle">Let's talk about closing the academic gap together.</p>
 
             <div className="contact-actions-grid">
-              <a href="https://calendly.com/jayaram-educately/intro-call" target="_blank" rel="noopener noreferrer" className="contact-card">
-                <div className="contact-card-icon"><Calendar /></div>
-                <h3>Schedule a Call</h3>
-                <p className="contact-url">calendly.com/jayaram-educately/intro-call</p>
-                <span className="contact-action-hint">Book Meeting <ArrowRight /></span>
-              </a>
+              <CalendlyButton />
 
-              <a href="mailto:jayaram@educately.ai" className="contact-card">
-                <div className="contact-card-icon"><Mail /></div>
-                <h3>Send an Email</h3>
-                <p className="contact-url">jayaram@educately.ai</p>
-                <span className="contact-action-hint">Write Message <ArrowRight /></span>
-              </a>
+              <ContactForm />
 
               <a href="http://educately.ai" target="_blank" rel="noopener noreferrer" className="contact-card">
                 <div className="contact-card-icon"><Globe /></div>
